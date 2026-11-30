@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>SolarDesk Demo</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBmNzY2ZSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjE3NiIgcj0iNjQiIGZpbGw9IiNmYmJmMjQiLz4KICA8ZyBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8bGluZSB4MT0iMjU2IiB5MT0iNjQiIHgyPSIyNTYiIHkyPSI4OCIvPjxsaW5lIHgxPSIxNjAiIHkxPSIxMDQiIHgyPSIxNzYiIHkyPSIxMjAiLz4KICAgIDxsaW5lIHgxPSIzNTIiIHkxPSIxMDQiIHgyPSIzMzYiIHkyPSIxMjAiLz48bGluZSB4MT0iMTI4IiB5MT0iMTc2IiB4Mj0iMTUyIiB5Mj0iMTc2Ii8+CiAgICA8bGluZSB4MT0iMzg0IiB5MT0iMTc2IiB4Mj0iMzYwIiB5Mj0iMTc2Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xMjAgMzAwIEgzOTIgTDQyNCA0MjAgSDg4IFoiIGZpbGw9IiNlNmY0ZjEiLz4KICA8ZyBzdHJva2U9IiMwZjc2NmUiIHN0cm9rZS13aWR0aD0iMTAiPgogICAgPGxpbmUgeDE9IjIxMCIgeTE9IjMwMCIgeDI9IjE5NiIgeTI9IjQyMCIvPjxsaW5lIHgxPSIzMDIiIHkxPSIzMDAiIHgyPSIzMTYiIHkyPSI0MjAiLz4KICAgIDxsaW5lIHgxPSIxMDQiIHkxPSIzNjAiIHgyPSI0MDgiIHkyPSIzNjAiLz4KICA8L2c+Cjwvc3ZnPgo=">
+<style>
+:root {
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --surface-2: #eef2f1;
+  --text: #15201d;
+  --muted: #5d6b67;
+  --line: #dde4e2;
+  --brand: #0f766e;
+  --brand-ink: #ffffff;
+  --brand-soft: #e1f2ef;
+  --sun: #f59e0b;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --bad: #b91c1c;
+  --bad-soft: #fee2e2;
+  --shadow: 0 1px 2px rgba(16, 32, 28, .06), 0 4px 16px rgba(16, 32, 28, .05);
+  --radius: 14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1513; --surface: #16201d; --surface-2: #1d2a26; --text: #e6efec; --muted: #9aaaa5;
+    --line: #26342f; --brand: #2dd4bf; --brand-ink: #062521; --brand-soft: #123631;
+    --ok: #4ade80; --ok-soft: #12301f; --warn: #fbbf24; --warn-soft: #33270c; --bad: #f87171; --bad-soft: #3a1515;
+    --shadow: 0 1px 2px rgba(0,0,0,.3); color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+h1 { font-size: 22px; }
+h2 { font-size: 17px; }
+h3 { font-size: 15px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Login ---------- */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+.login-box { width: 100%; max-width: 440px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+.brand img { width: 34px; height: 34px; }
+.login h1 { font-size: 26px; margin: 28px 0 6px; }
+.role-card {
+  display: flex; gap: 14px; align-items: center; width: 100%; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; margin-top: 12px; box-shadow: var(--shadow); transition: border-color .15s, transform .15s;
+}
+.role-card:hover { border-color: var(--brand); transform: translateY(-1px); }
+.role-ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: var(--brand-soft); flex: none; }
+.role-card b { display: block; font-size: 16px; }
+.tech-pick { display: none; margin-top: 10px; }
+.tech-pick.open { display: block; }
+.tech-pick button { display: block; width: 100%; text-align: left; padding: 12px 14px; margin-top: 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }
+.tech-pick button:hover { border-color: var(--brand); }
+.login-foot { margin-top: 24px; font-size: 13px; color: var(--muted); }
+
+/* ---------- Shell ---------- */
+.shell { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+.side { background: var(--surface); border-right: 1px solid var(--line); padding: 18px 12px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
+.side .brand { padding: 4px 8px 18px; }
+.nav a {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px;
+  color: var(--text); text-decoration: none; margin-bottom: 2px; position: relative;
+}
+.nav a:hover { background: var(--surface-2); }
+.nav a.active { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+.nav .ico { width: 20px; text-align: center; }
+.badge { margin-left: auto; background: var(--bad); color: #fff; font-size: 11px; font-weight: 700; border-radius: 99px; padding: 1px 7px; }
+.side-foot { margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; }
+.who { display: flex; align-items: center; gap: 10px; padding: 6px 8px; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+.main { padding: 24px 28px 96px; max-width: 1180px; width: 100%; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.mobile-head { display: none; }
+.bottom-nav { display: none; }
+
+/* Vista tecnico: sempre stile app mobile, centrata su desktop */
+.shell.tech { grid-template-columns: 1fr; }
+.shell.tech .side { display: none; }
+.shell.tech .main { max-width: 560px; margin: 0 auto; padding: 0 16px 96px; }
+.shell.tech .mobile-head { display: flex; }
+.shell.tech .bottom-nav { display: flex; max-width: 560px; left: 50%; transform: translateX(-50%); }
+
+.mobile-head {
+  position: sticky; top: 0; z-index: 5; background: var(--bg); align-items: center; justify-content: space-between;
+  padding: 14px 0 10px; padding-top: max(14px, env(safe-area-inset-top));
+}
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; width: 100%; z-index: 10; background: var(--surface);
+  border-top: 1px solid var(--line); padding: 6px 4px; padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+.bottom-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; padding: 6px 0; color: var(--muted); text-decoration: none; position: relative; }
+.bottom-nav a .ico { font-size: 20px; }
+.bottom-nav a.active { color: var(--brand); font-weight: 600; }
+.bottom-nav .badge { position: absolute; top: 0; left: 55%; margin: 0; }
+
+@media (max-width: 820px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { display: none; }
+  .main { padding: 0 16px 96px; }
+  .mobile-head { display: flex; }
+  .bottom-nav { display: flex; }
+}
+
+/* ---------- Componenti ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); padding: 9px 14px; border-radius: 10px; font-weight: 600; font-size: 14px; }
+.btn:hover { border-color: var(--brand); }
+.btn.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.danger { color: var(--bad); }
+.btn.block { width: 100%; padding: 13px; }
+.btn.ghost { border-color: transparent; background: transparent; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+.card + .card { margin-top: 14px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+.grid { display: grid; gap: 14px; }
+.kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 14px; }
+.two { grid-template-columns: 1.6fr 1fr; }
+@media (max-width: 1000px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two { grid-template-columns: 1fr; } }
+
+.kpi .label { font-size: 13px; color: var(--muted); }
+.kpi .value { font-size: 28px; font-weight: 700; margin-top: 4px; letter-spacing: -.5px; }
+.kpi .value small { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+.kpi .sub { font-size: 13px; margin-top: 4px; }
+.up { color: var(--ok); } .down { color: var(--bad); }
+
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.neutral { background: var(--surface-2); color: var(--muted); }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; padding-top: 2px; }
+.list .grow { flex: 1; min-width: 0; }
+.list .t { font-weight: 600; }
+.dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; flex: none; }
+.dot.alta { background: var(--bad); } .dot.media { background: var(--sun); } .dot.bassa { background: var(--muted); }
+
+.table-wrap { overflow-x: auto; margin: 0 -18px; padding: 0 18px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.r, th.r { text-align: right; }
+
+.bar { height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; min-width: 70px; }
+.bar > i { display: block; height: 100%; background: var(--brand); border-radius: 99px; }
+.bar.warn > i { background: var(--sun); } .bar.bad > i { background: var(--bad); }
+
+/* Grafico */
+.chart { display: flex; align-items: flex-end; gap: 10px; height: 180px; padding-top: 10px; }
+.chart .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+.chart .b { width: 100%; max-width: 44px; background: var(--brand); opacity: .35; border-radius: 6px 6px 2px 2px; position: relative; }
+.chart .col.today .b { opacity: 1; }
+.chart .v { font-size: 12px; color: var(--muted); }
+.chart .lab { font-size: 12px; color: var(--muted); }
+
+/* Tecnico */
+.hello { margin: 6px 0 16px; }
+.task { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px; }
+.task:hover { border-color: var(--brand); }
+.task .when { font-size: 13px; color: var(--muted); }
+.task .t { font-weight: 700; font-size: 16px; margin: 4px 0 2px; }
+.section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin: 22px 0 10px; }
+.check { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.check:first-child { border-top: 0; }
+.check input { width: 22px; height: 22px; accent-color: var(--brand); flex: none; }
+.photo-drop { border: 2px dashed var(--line); border-radius: 12px; padding: 18px; text-align: center; color: var(--muted); display: block; cursor: pointer; }
+.photo-drop img { max-width: 100%; border-radius: 8px; display: block; margin: 0 auto; }
+.notif { display: flex; gap: 12px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; }
+.notif.unread { border-left: 4px solid var(--brand); }
+.notif .ico { font-size: 20px; }
+.empty { text-align: center; padding: 34px 10px; color: var(--muted); }
+
+/* Form / modale */
+.field { display: block; margin-bottom: 14px; }
+.field span { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.field input, .field select, .field textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.field textarea { min-height: 80px; resize: vertical; }
+.modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); display: grid; place-items: center; z-index: 50; padding: 16px; }
+.modal { background: var(--surface); border-radius: 18px; padding: 22px; width: 100%; max-width: 480px; max-height: 90vh; overflow: auto; }
+.modal h2 { margin-bottom: 16px; }
+
+/* Toast */
+#toasts { position: fixed; top: 16px; right: 16px; left: 16px; z-index: 100; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+.toast { pointer-events: auto; background: var(--text); color: var(--bg); padding: 12px 16px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); max-width: 360px; width: 100%; animation: tin .25s ease-out; }
+.toast b { display: block; }
+@keyframes tin { from { opacity: 0; transform: translateY(-8px); } }
+
+.banner { background: var(--warn-soft); color: var(--warn); border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-bottom: 14px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.denied { text-align: center; padding: 60px 16px; }
+.denied .big { font-size: 48px; }
+.back { display: inline-flex; gap: 6px; align-items: center; color: var(--brand); text-decoration: none; font-weight: 600; margin: 4px 0 12px; background: none; border: 0; padding: 0; }
+
+/* Ritocchi */
+a { color: var(--brand); }
+a.btn { text-decoration: none; color: var(--text); }
+a.btn.primary { color: var(--brand-ink); }
+.grid > .card + .card { margin-top: 0; }
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+/* Dati di esempio della demo. Nella versione reale arriverebbero dal server
+   e dai portali di monitoraggio degli inverter (Huawei, SMA, Fronius, SolarEdge…). */
+window.SEED = function () {
+  const today = new Date();
+  const d = (offset, h, m) => {
+    const x = new Date(today);
+    x.setDate(x.getDate() + offset);
+    x.setHours(h, m || 0, 0, 0);
+    return x.toISOString();
+  };
+
+  return {
+    version: 3,
+    tecnici: [
+      { id: 't1', nome: 'Marco Bianchi', ruolo: 'Tecnico senior', tel: '333 111 2233', zona: 'Nord' },
+      { id: 't2', nome: 'Luca Esposito', ruolo: 'Tecnico', tel: '333 444 5566', zona: 'Centro' },
+      { id: 't3', nome: 'Sara Romano', ruolo: 'Tecnica elettrica', tel: '333 777 8899', zona: 'Sud' }
+    ],
+    impianti: [
+      { id: 'i1', nome: 'Capannone Rossi Srl', tipo: 'Industriale', comune: 'Bergamo', kwp: 199.8, inverter: 'Huawei SUN2000 ×2', stato: 'ok', prod: 812, atteso: 840, installato: '2021-05' },
+      { id: 'i2', nome: 'Villa Ferri', tipo: 'Residenziale', comune: 'Brescia', kwp: 6.0, inverter: 'SMA Sunny Boy 6.0', stato: 'ok', prod: 24.1, atteso: 25.0, installato: '2022-03' },
+      { id: 'i3', nome: 'Agricola Colombo', tipo: 'Agrivoltaico', comune: 'Cremona', kwp: 450.0, inverter: 'Fronius Tauro ×5', stato: 'fault', prod: 1210, atteso: 1890, installato: '2020-09' },
+      { id: 'i4', nome: 'Condominio Aurora', tipo: 'Condominiale', comune: 'Milano', kwp: 39.6, inverter: 'SolarEdge SE40K', stato: 'warning', prod: 131, atteso: 166, installato: '2023-01' },
+      { id: 'i5', nome: 'Hotel Belvedere', tipo: 'Commerciale', comune: 'Lecco', kwp: 82.5, inverter: 'Huawei SUN2000-50KTL ×2', stato: 'ok', prod: 338, atteso: 347, installato: '2022-07' },
+      { id: 'i6', nome: 'Casa Marino', tipo: 'Residenziale', comune: 'Como', kwp: 4.5, inverter: 'Fronius Primo 4.6', stato: 'ok', prod: 18.4, atteso: 18.9, installato: '2024-04' },
+      { id: 'i7', nome: 'Officina Galli', tipo: 'Industriale', comune: 'Monza', kwp: 120.0, inverter: 'SMA Sunny Tripower ×2', stato: 'ok', prod: 497, atteso: 504, installato: '2021-11' },
+      { id: 'i8', nome: 'Scuola Don Milani', tipo: 'Pubblico', comune: 'Pavia', kwp: 60.0, inverter: 'SolarEdge SE30K ×2', stato: 'warning', prod: 201, atteso: 252, installato: '2019-06' }
+    ],
+    // produzione totale ultimi 7 giorni (MWh) – ultimo valore = oggi
+    storico: [3.42, 3.88, 2.61, 3.95, 4.10, 3.74, 3.23],
+    allarmi: [
+      { id: 'a1', impiantoId: 'i3', titolo: 'Inverter 3 offline', dettaglio: 'Nessun dato dall’inverter 3 dalle 09:12. Possibile intervento della protezione.', gravita: 'alta', ora: d(0, 9, 12), stato: 'assegnato', tecnicoId: 't1' },
+      { id: 'a2', impiantoId: 'i4', titolo: 'Produzione sotto l’atteso (-21%)', dettaglio: 'Probabile sporcizia sui moduli o ombreggiamento.', gravita: 'media', ora: d(0, 11, 40), stato: 'aperto' },
+      { id: 'a3', impiantoId: 'i8', titolo: 'Isolamento basso stringa 2', dettaglio: 'Resistenza di isolamento sotto la soglia, da verificare.', gravita: 'media', ora: d(-1, 15, 5), stato: 'aperto' },
+      { id: 'a4', impiantoId: 'i2', titolo: 'Comunicazione persa', dettaglio: 'Datalogger tornato online dopo 40 minuti.', gravita: 'bassa', ora: d(-2, 8, 30), stato: 'risolto' }
+    ],
+    interventi: [
+      { id: 'n1', impiantoId: 'i3', tecnicoId: 't1', tipo: 'Guasto', titolo: 'Ripristino inverter 3', data: d(0, 14, 0), stato: 'in corso', note: 'Portare scheda di comunicazione di ricambio.', checklist: [] },
+      { id: 'n2', impiantoId: 'i5', tecnicoId: 't1', tipo: 'Manutenzione ordinaria', titolo: 'Controllo annuale', data: d(1, 9, 0), stato: 'da fare', note: '', checklist: [] },
+      { id: 'n3', impiantoId: 'i7', tecnicoId: 't2', tipo: 'Manutenzione ordinaria', titolo: 'Termografia moduli', data: d(0, 10, 0), stato: 'da fare', note: 'Accesso dal cancello sul retro.', checklist: [] },
+      { id: 'n4', impiantoId: 'i6', tecnicoId: 't3', tipo: 'Manutenzione ordinaria', titolo: 'Pulizia moduli', data: d(-1, 9, 0), stato: 'completato', note: '', checklist: [true, true, true, true, true], chiusoIl: d(-1, 11, 20) },
+      { id: 'n5', impiantoId: 'i8', tecnicoId: 't3', tipo: 'Verifica', titolo: 'Verifica isolamento stringa 2', data: d(2, 8, 30), stato: 'da fare', note: '', checklist: [] }
+    ],
+    notifiche: [
+      { id: 'm1', tecnicoId: 't1', titolo: 'Allarme: Agricola Colombo', testo: 'Inverter 3 offline. Intervento assegnato a te.', ora: d(0, 9, 15), letta: false, tipo: 'allarme' },
+      { id: 'm2', tecnicoId: 'all', titolo: 'Avviso dall’ufficio', testo: 'Venerdì riunione sicurezza alle 8:00 in sede.', ora: d(-1, 17, 0), letta: true, tipo: 'avviso' }
+    ]
+  };
+};
+
+window.CHECKLIST = [
+  'Controllo visivo moduli e strutture',
+  'Verifica quadri elettrici e protezioni',
+  'Lettura parametri inverter',
+  'Foto dell’impianto a fine lavoro',
+  'Firma o conferma del cliente'
+];
+
+/* SolarDesk – demo di web app (PWA) per manutenzione e monitoraggio impianti fotovoltaici.
+   Tutto gira nel browser: i dati stanno in localStorage e le schede aperte si sincronizzano
+   tra loro (BroadcastChannel), così si può mostrare "admin" e "tecnico" affiancati.
+   Nella versione reale: server + database + Web Push, e i permessi controllati lato server. */
+(function () {
+  'use strict';
+
+  const KEY = 'solardesk-demo';
+  const SESSION = 'solardesk-session';
+  const $app = document.getElementById('app');
+  const channel = 'BroadcastChannel' in window ? new BroadcastChannel('solardesk') : null;
+
+  // ---------- Store ----------
+  let db = load();
+  function load() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY));
+      if (raw && raw.version === SEED().version) return raw;
+    } catch (e) { /* dati corrotti o storage non disponibile */ }
+    const fresh = SEED();
+    fresh.eventi = [];
+    persist(fresh);
+    return fresh;
+  }
+  function persist(data) { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+  function save() {
+    persist(db);
+    if (channel) channel.postMessage('sync');
+    afterChange();
+  }
+  function reloadFromStorage() {
+    try { const raw = JSON.parse(localStorage.getItem(KEY)); if (raw) db = raw; } catch (e) {}
+    afterChange();
+  }
+  if (channel) channel.onmessage = reloadFromStorage;
+  window.addEventListener('storage', (e) => { if (e.key === KEY) reloadFromStorage(); });
+
+  const uid = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const byId = (list, id) => db[list].find((x) => x.id === id);
+
+  // ---------- Sessione (per scheda, così admin e tecnico possono stare in due schede) ----------
+  function session() { try { return JSON.parse(sessionStorage.getItem(SESSION)); } catch (e) { return null; } }
+  function setSession(s) {
+    try { s ? sessionStorage.setItem(SESSION, JSON.stringify(s)) : sessionStorage.removeItem(SESSION); } catch (e) {}
+    seen = snapshotSeen();
+  }
+
+  // ---------- Notifiche ----------
+  let seen = snapshotSeen();
+  function snapshotSeen() {
+    return { notifiche: new Set(db.notifiche.map((n) => n.id)), eventi: new Set((db.eventi || []).map((e) => e.id)) };
+  }
+  function afterChange() {
+    const s = session();
+    if (s && s.role === 'tech') {
+      db.notifiche.forEach((n) => {
+        if (seen.notifiche.has(n.id)) return;
+        seen.notifiche.add(n.id);
+        if (n.tecnicoId === s.id || n.tecnicoId === 'all') {
+          systemNotify(n.titolo, n.testo, '#/tech/notifiche');
+          toast(n.titolo, n.testo);
+        }
+      });
+    } else if (s && s.role === 'admin') {
+      (db.eventi || []).forEach((e) => {
+        if (seen.eventi.has(e.id)) return;
+        seen.eventi.add(e.id);
+        if (e.daTecnico) { toast('Aggiornamento dal campo', e.testo); systemNotify('Aggiornamento dal campo', e.testo, '#/admin'); }
+      });
+    }
+    seen = snapshotSeen();
+    render();
+  }
+
+  function systemNotify(title, body, url) {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const opts = { body, icon: 'icon-192.png', badge: 'icon-192.png', tag: uid('n'), data: { url }, vibrate: [120, 60, 120] };
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.ready.then((r) => r.showNotification(title, opts)).catch(() => fallback());
+    } else fallback();
+    function fallback() { try { new Notification(title, opts); } catch (e) {} }
+  }
+
+  function toast(title, text) {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = `<b>${esc(title)}</b>${text ? `<span class="small">${esc(text)}</span>` : ''}`;
+    document.getElementById('toasts').appendChild(el);
+    setTimeout(() => el.remove(), 4500);
+  }
+
+  function notifyTech(tecnicoId, titolo, testo, tipo) {
+    db.notifiche.unshift({ id: uid('m'), tecnicoId, titolo, testo, ora: new Date().toISOString(), letta: false, tipo });
+  }
+  function logEvent(testo, daTecnico) {
+    db.eventi = db.eventi || [];
+    db.eventi.unshift({ id: uid('e'), testo, ora: new Date().toISOString(), daTecnico: !!daTecnico });
+    db.eventi = db.eventi.slice(0, 30);
+  }
+
+  // ---------- Utilità ----------
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  const nf = (n, d = 0) => Number(n).toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const time = (iso) => new Date(iso).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+  function day(iso) {
+    const a = new Date(iso); a.setHours(0, 0, 0, 0);
+    const b = new Date(); b.setHours(0, 0, 0, 0);
+    const diff = Math.round((a - b) / 864e5);
+    if (diff === 0) return 'Oggi';
+    if (diff === 1) return 'Domani';
+    if (diff === -1) return 'Ieri';
+    return new Date(iso).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  const when = (iso) => `${day(iso)}, ${time(iso)}`;
+  const initials = (n) => n.split(' ').map((p) => p[0]).join('').slice(0, 2);
+  const statoImpianto = { ok: ['ok', 'In funzione'], warning: ['warn', 'Attenzione'], fault: ['bad', 'Guasto'] };
+  const statoInt = { 'da fare': 'neutral', 'in corso': 'warn', completato: 'ok' };
+  const statoAll = { aperto: ['bad', 'Da gestire'], assegnato: ['warn', 'Assegnato'], risolto: ['ok', 'Risolto'] };
+  const pill = (cls, txt) => `<span class="pill ${cls}">${esc(txt)}</span>`;
+  const isToday = (iso) => day(iso) === 'Oggi';
+
+  // ---------- Router ----------
+  window.addEventListener('hashchange', render);
+  function route() { return (location.hash.replace(/^#\/?/, '') || '').split('/'); }
+  function go(path) { location.hash = '#/' + path; }
+
+  function render() {
+    const s = session();
+    const [area, page, id] = route();
+    closeModalIfStale();
+    if (!s) return ($app.innerHTML = viewLogin());
+    if (area === 'admin' && s.role !== 'admin') return ($app.innerHTML = shell(s, viewDenied()));
+    if (s.role === 'admin') {
+      if (area !== 'admin') return go('admin');
+      const views = { '': viewAdminHome, impianti: viewImpianti, impianto: () => viewImpianto(id), allarmi: viewAllarmi, interventi: viewInterventi, team: viewTeam };
+      return ($app.innerHTML = shell(s, (views[page || ''] || viewAdminHome)()));
+    }
+    if (area !== 'tech') return go('tech');
+    const views = { '': viewTechHome, intervento: () => viewTechIntervento(id), allarmi: viewTechAllarmi, notifiche: viewTechNotifiche, profilo: viewTechProfilo };
+    $app.innerHTML = shell(s, (views[page || ''] || viewTechHome)());
+  }
+
+  // ---------- Layout ----------
+  function shell(s, content) {
+    const [area, page] = route();
+    const isAdmin = s.role === 'admin';
+    const me = isAdmin ? { nome: 'Amministrazione', ruolo: 'Ufficio' } : byId('tecnici', s.id);
+    const openAlarms = db.allarmi.filter((a) => a.stato === 'aperto').length;
+    const unread = isAdmin ? 0 : db.notifiche.filter((n) => (n.tecnicoId === s.id || n.tecnicoId === 'all') && !n.letta).length;
+    const items = isAdmin
+      ? [['admin', '', '📊', 'Panoramica'], ['admin', 'impianti', '☀️', 'Impianti'], ['admin', 'allarmi', '⚠️', 'Allarmi', openAlarms], ['admin', 'interventi', '🛠️', 'Interventi'], ['admin', 'team', '👥', 'Team']]
+      : [['tech', '', '📋', 'Oggi'], ['tech', 'allarmi', '⚠️', 'Allarmi'], ['tech', 'notifiche', '🔔', 'Notifiche', unread], ['tech', 'profilo', '👤', 'Profilo']];
+    const active = (it) => (it[1] === (page || '') || (it[1] === 'impianti' && page === 'impianto') || (it[1] === '' && page === 'intervento')) && area === it[0];
+    const link = (it) => `<a href="#/${it[0]}${it[1] ? '/' + it[1] : ''}" class="${active(it) ? 'active' : ''}"><span class="ico">${it[2]}</span><span>${it[3]}</span>${it[4] ? `<span class="badge">${it[4]}</span>` : ''}</a>`;
+    return `
+      <div class="shell ${isAdmin ? 'admin' : 'tech'}">
+        <aside class="side">
+          <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBmNzY2ZSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjE3NiIgcj0iNjQiIGZpbGw9IiNmYmJmMjQiLz4KICA8ZyBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8bGluZSB4MT0iMjU2IiB5MT0iNjQiIHgyPSIyNTYiIHkyPSI4OCIvPjxsaW5lIHgxPSIxNjAiIHkxPSIxMDQiIHgyPSIxNzYiIHkyPSIxMjAiLz4KICAgIDxsaW5lIHgxPSIzNTIiIHkxPSIxMDQiIHgyPSIzMzYiIHkyPSIxMjAiLz48bGluZSB4MT0iMTI4IiB5MT0iMTc2IiB4Mj0iMTUyIiB5Mj0iMTc2Ii8+CiAgICA8bGluZSB4MT0iMzg0IiB5MT0iMTc2IiB4Mj0iMzYwIiB5Mj0iMTc2Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xMjAgMzAwIEgzOTIgTDQyNCA0MjAgSDg4IFoiIGZpbGw9IiNlNmY0ZjEiLz4KICA8ZyBzdHJva2U9IiMwZjc2NmUiIHN0cm9rZS13aWR0aD0iMTAiPgogICAgPGxpbmUgeDE9IjIxMCIgeTE9IjMwMCIgeDI9IjE5NiIgeTI9IjQyMCIvPjxsaW5lIHgxPSIzMDIiIHkxPSIzMDAiIHgyPSIzMTYiIHkyPSI0MjAiLz4KICAgIDxsaW5lIHgxPSIxMDQiIHkxPSIzNjAiIHgyPSI0MDgiIHkyPSIzNjAiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="">SolarDesk</div>
+          <nav class="nav">${items.map(link).join('')}</nav>
+          <div class="side-foot">
+            <div class="who"><div class="avatar">${initials(me.nome)}</div><div><b>${esc(me.nome)}</b><div class="small muted">${esc(me.ruolo)}</div></div></div>
+            <button class="btn ghost block" data-action="logout">Esci</button>
+          </div>
+        </aside>
+        <main class="main">
+          <div class="mobile-head">
+            <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBmNzY2ZSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjE3NiIgcj0iNjQiIGZpbGw9IiNmYmJmMjQiLz4KICA8ZyBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8bGluZSB4MT0iMjU2IiB5MT0iNjQiIHgyPSIyNTYiIHkyPSI4OCIvPjxsaW5lIHgxPSIxNjAiIHkxPSIxMDQiIHgyPSIxNzYiIHkyPSIxMjAiLz4KICAgIDxsaW5lIHgxPSIzNTIiIHkxPSIxMDQiIHgyPSIzMzYiIHkyPSIxMjAiLz48bGluZSB4MT0iMTI4IiB5MT0iMTc2IiB4Mj0iMTUyIiB5Mj0iMTc2Ii8+CiAgICA8bGluZSB4MT0iMzg0IiB5MT0iMTc2IiB4Mj0iMzYwIiB5Mj0iMTc2Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xMjAgMzAwIEgzOTIgTDQyNCA0MjAgSDg4IFoiIGZpbGw9IiNlNmY0ZjEiLz4KICA8ZyBzdHJva2U9IiMwZjc2NmUiIHN0cm9rZS13aWR0aD0iMTAiPgogICAgPGxpbmUgeDE9IjIxMCIgeTE9IjMwMCIgeDI9IjE5NiIgeTI9IjQyMCIvPjxsaW5lIHgxPSIzMDIiIHkxPSIzMDAiIHgyPSIzMTYiIHkyPSI0MjAiLz4KICAgIDxsaW5lIHgxPSIxMDQiIHkxPSIzNjAiIHgyPSI0MDgiIHkyPSIzNjAiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="">SolarDesk</div>
+            <button class="btn ghost" data-action="logout" title="Esci"><span class="avatar">${initials(me.nome)}</span></button>
+          </div>
+          ${content}
+        </main>
+        <nav class="bottom-nav">${items.map(link).join('')}</nav>
+      </div>`;
+  }
+
+  function viewDenied() {
+    return `<div class="denied"><div class="big">🔒</div><h1>Area riservata</h1>
+      <p class="muted">Questa sezione è visibile solo all'amministrazione.<br>Il tuo profilo da tecnico non ha accesso.</p>
+      <a class="btn primary" href="#/tech">Torna alla mia giornata</a></div>`;
+  }
+
+  // ---------- Login ----------
+  function viewLogin() {
+    return `
+      <div class="login"><div class="login-box">
+        <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBmNzY2ZSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjE3NiIgcj0iNjQiIGZpbGw9IiNmYmJmMjQiLz4KICA8ZyBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8bGluZSB4MT0iMjU2IiB5MT0iNjQiIHgyPSIyNTYiIHkyPSI4OCIvPjxsaW5lIHgxPSIxNjAiIHkxPSIxMDQiIHgyPSIxNzYiIHkyPSIxMjAiLz4KICAgIDxsaW5lIHgxPSIzNTIiIHkxPSIxMDQiIHgyPSIzMzYiIHkyPSIxMjAiLz48bGluZSB4MT0iMTI4IiB5MT0iMTc2IiB4Mj0iMTUyIiB5Mj0iMTc2Ii8+CiAgICA8bGluZSB4MT0iMzg0IiB5MT0iMTc2IiB4Mj0iMzYwIiB5Mj0iMTc2Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xMjAgMzAwIEgzOTIgTDQyNCA0MjAgSDg4IFoiIGZpbGw9IiNlNmY0ZjEiLz4KICA8ZyBzdHJva2U9IiMwZjc2NmUiIHN0cm9rZS13aWR0aD0iMTAiPgogICAgPGxpbmUgeDE9IjIxMCIgeTE9IjMwMCIgeDI9IjE5NiIgeTI9IjQyMCIvPjxsaW5lIHgxPSIzMDIiIHkxPSIzMDAiIHgyPSIzMTYiIHkyPSI0MjAiLz4KICAgIDxsaW5lIHgxPSIxMDQiIHkxPSIzNjAiIHgyPSI0MDgiIHkyPSIzNjAiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="">SolarDesk</div>
+        <h1>Chi sta entrando?</h1>
+        <p class="muted">Demo: scegli un profilo per vedere cosa vede ciascuno.</p>
+        <button class="role-card" data-action="login-admin">
+          <span class="role-ico">🏢</span>
+          <span><b>Amministrazione</b><span class="muted small">Panoramica impianti, produzione, allarmi, gestione squadre</span></span>
+        </button>
+        <button class="role-card" data-action="toggle-techs">
+          <span class="role-ico">👷</span>
+          <span><b>Tecnico</b><span class="muted small">I miei interventi, allarmi e notifiche sul telefono</span></span>
+        </button>
+        <div class="tech-pick" id="techPick">
+          ${db.tecnici.map((t) => `<button data-action="login-tech" data-id="${t.id}"><b>${esc(t.nome)}</b> <span class="muted small">· ${esc(t.ruolo)}, zona ${esc(t.zona)}</span></button>`).join('')}
+        </div>
+        <p class="login-foot">Suggerimento: apri l'amministrazione sul computer e il tecnico sul telefono (o in un'altra scheda) per vedere arrivare le notifiche.<br>
+        <button class="btn ghost small" data-action="reset" style="padding:6px 0;margin-top:6px">↺ Ripristina dati demo</button></p>
+      </div></div>`;
+  }
+
+  // ---------- Admin: panoramica ----------
+  function viewAdminHome() {
+    const kwp = db.impianti.reduce((s, i) => s + i.kwp, 0);
+    const prod = db.impianti.reduce((s, i) => s + i.prod, 0);
+    const att = db.impianti.reduce((s, i) => s + i.atteso, 0);
+    const perf = (prod / att) * 100;
+    const inAllarme = db.impianti.filter((i) => i.stato !== 'ok').length;
+    const aperti = db.allarmi.filter((a) => a.stato === 'aperto').length;
+    const intOggi = db.interventi.filter((n) => isToday(n.data) && n.stato !== 'completato').length;
+    const storico = db.storico.slice(0, -1).concat([prod / 1000]);
+    const max = Math.max.apply(null, storico) * 1.1;
+    const giorni = storico.map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (storico.length - 1 - i)); return i === storico.length - 1 ? 'Oggi' : d.toLocaleDateString('it-IT', { weekday: 'short' }); });
+    const recenti = db.allarmi.filter((a) => a.stato !== 'risolto').slice(0, 4);
+    return `
+      <div class="topbar">
+        <div><h1>Panoramica</h1><div class="muted small">${new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })} · dati aggiornati alle ${time(new Date().toISOString())}</div></div>
+        <button class="btn primary" data-action="simulate">⚡ Simula un allarme</button>
+      </div>
+      <div class="grid kpis">
+        <div class="card kpi"><div class="label">Produzione di oggi</div><div class="value num">${nf(prod / 1000, 2)}<small>MWh</small></div><div class="sub ${perf >= 90 ? 'up' : 'down'}">${nf(perf)}% dell'atteso</div></div>
+        <div class="card kpi"><div class="label">Impianti seguiti</div><div class="value num">${db.impianti.length}</div><div class="sub muted">${nf(kwp, 1)} kWp totali</div></div>
+        <div class="card kpi"><div class="label">Impianti con problemi</div><div class="value num">${inAllarme}</div><div class="sub ${aperti ? 'down' : 'up'}">${aperti ? aperti + ' allarmi da gestire' : 'Tutto sotto controllo'}</div></div>
+        <div class="card kpi"><div class="label">Interventi di oggi</div><div class="value num">${intOggi}</div><div class="sub muted">${db.tecnici.length} tecnici attivi</div></div>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <div class="card-head"><h2>Produzione ultimi 7 giorni</h2><span class="muted small">MWh, tutti gli impianti</span></div>
+          <div class="chart">${storico.map((v, i) => `<div class="col ${i === storico.length - 1 ? 'today' : ''}"><span class="v num">${nf(v, 1)}</span><div class="b" style="height:${(v / max) * 100}%"></div><span class="lab">${giorni[i]}</span></div>`).join('')}</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Allarmi attivi</h2><a href="#/admin/allarmi" class="small">Vedi tutti</a></div>
+          ${recenti.length ? `<ul class="list">${recenti.map(alarmRow).join('')}</ul>` : '<div class="empty">Nessun allarme attivo 🎉</div>'}
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="card-head"><h2>Attività recenti</h2></div>
+        ${(db.eventi || []).length ? `<ul class="list">${db.eventi.slice(0, 6).map((e) => `<li><span>${e.daTecnico ? '👷' : '🏢'}</span><div class="grow">${esc(e.testo)}</div><span class="small muted">${when(e.ora)}</span></li>`).join('')}</ul>` : '<div class="empty small">Qui compariranno le azioni dell\'ufficio e dei tecnici.</div>'}
+      </div>`;
+  }
+
+  function alarmRow(a) {
+    const imp = byId('impianti', a.impiantoId);
+    const tec = a.tecnicoId && byId('tecnici', a.tecnicoId);
+    const st = statoAll[a.stato];
+    return `<li><span class="dot ${a.gravita}"></span><div class="grow"><div class="t">${esc(a.titolo)}</div>
+      <div class="small muted">${esc(imp.nome)} · ${when(a.ora)}${tec ? ' · ' + esc(tec.nome) : ''}</div></div>
+      ${a.stato === 'aperto' ? `<button class="btn" data-action="assign" data-id="${a.id}">Assegna</button>` : pill(st[0], st[1])}</li>`;
+  }
+
+  // ---------- Admin: impianti ----------
+  function viewImpianti() {
+    return `
+      <div class="topbar"><div><h1>Impianti</h1><div class="muted small">Produzione di oggi rispetto all'atteso (stima da irraggiamento)</div></div></div>
+      <div class="card"><div class="table-wrap"><table>
+        <thead><tr><th>Impianto</th><th>Tipo</th><th class="r">Potenza</th><th class="r">Oggi</th><th>Resa</th><th>Stato</th></tr></thead>
+        <tbody>${db.impianti.map((i) => {
+          const r = (i.prod / i.atteso) * 100; const st = statoImpianto[i.stato];
+          return `<tr style="cursor:pointer" data-action="open-impianto" data-id="${i.id}">
+            <td><b>${esc(i.nome)}</b><div class="small muted">${esc(i.comune)}</div></td>
+            <td>${esc(i.tipo)}</td><td class="r num">${nf(i.kwp, 1)} kWp</td><td class="r num">${nf(i.prod, i.prod < 100 ? 1 : 0)} kWh</td>
+            <td><div class="row" style="flex-wrap:nowrap"><div class="bar ${r < 80 ? 'bad' : r < 92 ? 'warn' : ''}"><i style="width:${Math.min(r, 100)}%"></i></div><span class="small num">${nf(r)}%</span></div></td>
+            <td>${pill(st[0], st[1])}</td></tr>`;
+        }).join('')}</tbody></table></div></div>`;
+  }
+
+  function viewImpianto(id) {
+    const i = byId('impianti', id);
+    if (!i) return '<div class="empty">Impianto non trovato</div>';
+    const st = statoImpianto[i.stato];
+    const all = db.allarmi.filter((a) => a.impiantoId === id);
+    const ints = db.interventi.filter((n) => n.impiantoId === id).sort((a, b) => b.data.localeCompare(a.data));
+    return `
+      <a class="back" href="#/admin/impianti">← Impianti</a>
+      <div class="topbar"><div><h1>${esc(i.nome)}</h1><div class="muted small">${esc(i.tipo)} · ${esc(i.comune)} · installato ${esc(i.installato)}</div></div>
+        <div class="row">${pill(st[0], st[1])}<button class="btn primary" data-action="new-intervento" data-impianto="${i.id}">+ Pianifica intervento</button></div></div>
+      <div class="grid kpis">
+        <div class="card kpi"><div class="label">Potenza</div><div class="value num">${nf(i.kwp, 1)}<small>kWp</small></div></div>
+        <div class="card kpi"><div class="label">Prodotto oggi</div><div class="value num">${nf(i.prod, 1)}<small>kWh</small></div></div>
+        <div class="card kpi"><div class="label">Atteso oggi</div><div class="value num">${nf(i.atteso, 1)}<small>kWh</small></div></div>
+        <div class="card kpi"><div class="label">Inverter</div><div class="value" style="font-size:16px">${esc(i.inverter)}</div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="card-head"><h2>Storico interventi</h2></div>
+          ${ints.length ? `<ul class="list">${ints.map((n) => `<li><div class="grow"><div class="t">${esc(n.titolo)}</div><div class="small muted">${when(n.data)} · ${esc(byId('tecnici', n.tecnicoId).nome)}</div></div>${pill(statoInt[n.stato], n.stato)}</li>`).join('')}</ul>` : '<div class="empty small">Nessun intervento</div>'}</div>
+        <div class="card"><div class="card-head"><h2>Allarmi</h2></div>
+          ${all.length ? `<ul class="list">${all.map(alarmRow).join('')}</ul>` : '<div class="empty small">Nessun allarme</div>'}</div>
+      </div>`;
+  }
+
+  // ---------- Admin: allarmi ----------
+  function viewAllarmi() {
+    const groups = [['aperto', 'Da gestire'], ['assegnato', 'Assegnati a un tecnico'], ['risolto', 'Risolti']];
+    return `<div class="topbar"><div><h1>Allarmi</h1><div class="muted small">Segnalazioni automatiche dai sistemi di monitoraggio degli inverter</div></div>
+      <button class="btn primary" data-action="simulate">⚡ Simula un allarme</button></div>
+      ${groups.map(([k, t]) => { const l = db.allarmi.filter((a) => a.stato === k); return `<div class="card"><div class="card-head"><h2>${t}</h2><span class="muted small">${l.length}</span></div>${l.length ? `<ul class="list">${l.map(alarmRow).join('')}</ul>` : '<div class="empty small">Nessuno</div>'}</div>`; }).join('')}`;
+  }
+
+  // ---------- Admin: interventi ----------
+  function viewInterventi() {
+    const list = db.interventi.slice().sort((a, b) => a.data.localeCompare(b.data));
+    return `<div class="topbar"><div><h1>Interventi</h1><div class="muted small">Pianificazione delle squadre</div></div>
+      <button class="btn primary" data-action="new-intervento">+ Nuovo intervento</button></div>
+      <div class="card"><div class="table-wrap"><table>
+        <thead><tr><th>Quando</th><th>Intervento</th><th>Impianto</th><th>Tecnico</th><th>Stato</th></tr></thead>
+        <tbody>${list.map((n) => `<tr><td class="num">${when(n.data)}</td><td><b>${esc(n.titolo)}</b><div class="small muted">${esc(n.tipo)}</div></td>
+          <td>${esc(byId('impianti', n.impiantoId).nome)}</td><td>${esc(byId('tecnici', n.tecnicoId).nome)}</td><td>${pill(statoInt[n.stato], n.stato)}</td></tr>`).join('')}</tbody>
+      </table></div></div>`;
+  }
+
+  // ---------- Admin: team ----------
+  function viewTeam() {
+    return `<div class="topbar"><div><h1>Team</h1><div class="muted small">Tecnici e comunicazioni</div></div>
+      <button class="btn primary" data-action="broadcast">📣 Invia un avviso</button></div>
+      <div class="card"><ul class="list">${db.tecnici.map((t) => {
+        const aperti = db.interventi.filter((n) => n.tecnicoId === t.id && n.stato !== 'completato').length;
+        const fatti = db.interventi.filter((n) => n.tecnicoId === t.id && n.stato === 'completato').length;
+        return `<li><div class="avatar">${initials(t.nome)}</div><div class="grow"><div class="t">${esc(t.nome)}</div><div class="small muted">${esc(t.ruolo)} · zona ${esc(t.zona)} · ${esc(t.tel)}</div></div>
+          <div class="small" style="text-align:right"><b>${aperti}</b> aperti<br><span class="muted">${fatti} completati</span></div>
+          <button class="btn" data-action="broadcast" data-id="${t.id}">Scrivi</button></li>`;
+      }).join('')}</ul></div>
+      <div class="card"><div class="card-head"><h2>Chi vede cosa</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>Funzione</th><th>Amministrazione</th><th>Tecnico</th></tr></thead><tbody>
+        ${[['Panoramica produzione e KPI', 1, 0], ['Elenco completo impianti', 1, 0], ['Assegnare interventi', 1, 0], ['Inviare avvisi al team', 1, 0], ['I propri interventi e checklist', 1, 1], ['Allarmi degli impianti', 1, 1], ['Notifiche sul telefono', 0, 1]]
+          .map((r) => `<tr><td>${r[0]}</td><td>${r[1] ? '✅' : '—'}</td><td>${r[2] ? '✅' : '—'}</td></tr>`).join('')}
+        </tbody></table></div></div>`;
+  }
+
+  // ---------- Tecnico ----------
+  function myId() { return session().id; }
+  function permissionBanner() {
+    if (!('Notification' in window)) return `<div class="banner">Questo browser non supporta le notifiche. Su iPhone: aggiungi l'app alla schermata Home.</div>`;
+    if (Notification.permission === 'default') return `<div class="banner"><span>🔔 Attiva le notifiche per ricevere allarmi e nuovi interventi.</span><button class="btn primary" data-action="enable-notif">Attiva</button></div>`;
+    if (Notification.permission === 'denied') return `<div class="banner">Notifiche bloccate: riattivale dalle impostazioni del browser.</div>`;
+    return '';
+  }
+
+  function taskCard(n) {
+    const imp = byId('impianti', n.impiantoId);
+    return `<button class="task" data-action="open-task" data-id="${n.id}">
+      <div class="row" style="justify-content:space-between"><span class="when">${when(n.data)}</span>${pill(statoInt[n.stato], n.stato)}</div>
+      <div class="t">${esc(n.titolo)}</div><div class="small muted">${esc(imp.nome)} · ${esc(imp.comune)} · ${esc(n.tipo)}</div></button>`;
+  }
+
+  function viewTechHome() {
+    const me = byId('tecnici', myId());
+    const mine = db.interventi.filter((n) => n.tecnicoId === me.id).sort((a, b) => a.data.localeCompare(b.data));
+    const oggi = mine.filter((n) => isToday(n.data) && n.stato !== 'completato');
+    const prossimi = mine.filter((n) => !isToday(n.data) && n.stato !== 'completato' && new Date(n.data) > new Date());
+    const fatti = mine.filter((n) => n.stato === 'completato');
+    return `${permissionBanner()}
+      <div class="hello"><h1>Ciao ${esc(me.nome.split(' ')[0])} 👋</h1><div class="muted">${oggi.length ? `Hai ${oggi.length} intervent${oggi.length === 1 ? 'o' : 'i'} oggi` : 'Nessun intervento per oggi'}</div></div>
+      <div class="section-title">Oggi</div>${oggi.length ? oggi.map(taskCard).join('') : '<div class="card empty small">Niente in programma per oggi</div>'}
+      <div class="section-title">Prossimi giorni</div>${prossimi.length ? prossimi.map(taskCard).join('') : '<div class="card empty small">Nessun intervento in programma</div>'}
+      ${fatti.length ? `<div class="section-title">Completati</div>${fatti.slice(0, 3).map(taskCard).join('')}` : ''}`;
+  }
+
+  let photoPreview = {};
+  function viewTechIntervento(id) {
+    const n = byId('interventi', id);
+    if (!n || n.tecnicoId !== myId()) return '<div class="empty">Intervento non disponibile</div>';
+    const imp = byId('impianti', n.impiantoId);
+    const done = n.stato === 'completato';
+    const checks = CHECKLIST.map((c, i) => `<label class="check"><input type="checkbox" data-action="check" data-id="${n.id}" data-i="${i}" ${n.checklist[i] ? 'checked' : ''} ${done || n.stato === 'da fare' ? 'disabled' : ''}><span>${esc(c)}</span></label>`).join('');
+    const allChecked = CHECKLIST.every((_, i) => n.checklist[i]);
+    return `<a class="back" href="#/tech">← La mia giornata</a>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><span class="muted small">${when(n.data)} · ${esc(n.tipo)}</span>${pill(statoInt[n.stato], n.stato)}</div>
+        <h1 style="margin:8px 0 4px">${esc(n.titolo)}</h1>
+        <div><b>${esc(imp.nome)}</b> · ${esc(imp.comune)}</div>
+        <div class="small muted">${nf(imp.kwp, 1)} kWp · ${esc(imp.inverter)}</div>
+        ${n.note ? `<p style="background:var(--surface-2);padding:10px 12px;border-radius:10px;margin:12px 0 0">📝 ${esc(n.note)}</p>` : ''}
+        <div class="row" style="margin-top:14px">
+          <a class="btn" href="https://maps.google.com/?q=${encodeURIComponent(imp.comune)}" target="_blank" rel="noopener">📍 Naviga</a>
+          <a class="btn" href="tel:0000000000">📞 Chiama ufficio</a>
+        </div>
+      </div>
+      ${n.stato === 'da fare' ? `<button class="btn primary block" style="margin-top:14px" data-action="start-task" data-id="${n.id}">▶ Inizia intervento</button>` : ''}
+      <div class="section-title">Checklist</div>
+      <div class="card" style="padding:4px 18px">${checks}</div>
+      <div class="section-title">Foto</div>
+      <label class="photo-drop">${photoPreview[n.id] ? `<img src="${photoPreview[n.id]}" alt="Foto intervento">` : (done ? 'Foto caricata ✅' : '📷 Scatta o carica una foto')}
+        <input type="file" accept="image/*" capture="environment" hidden data-photo="${n.id}" ${done ? 'disabled' : ''}></label>
+      ${done ? `<div class="card" style="margin-top:14px;text-align:center">✅ Intervento chiuso ${n.chiusoIl ? when(n.chiusoIl) : ''}</div>`
+        : n.stato === 'in corso' ? `<button class="btn primary block" style="margin-top:18px" data-action="close-task" data-id="${n.id}" ${allChecked ? '' : 'disabled'}>Chiudi intervento</button>
+          ${allChecked ? '' : '<p class="small muted" style="text-align:center">Completa la checklist per chiudere</p>'}` : ''}`;
+  }
+
+  function viewTechAllarmi() {
+    const mine = db.allarmi.filter((a) => a.tecnicoId === myId() && a.stato !== 'risolto');
+    const altri = db.allarmi.filter((a) => a.tecnicoId !== myId() && a.stato !== 'risolto');
+    const row = (a) => { const imp = byId('impianti', a.impiantoId); return `<li><span class="dot ${a.gravita}"></span><div class="grow"><div class="t">${esc(a.titolo)}</div><div class="small muted">${esc(imp.nome)} · ${when(a.ora)}</div><div class="small" style="margin-top:4px">${esc(a.dettaglio)}</div></div></li>`; };
+    return `<h1 class="hello">Allarmi</h1>
+      <div class="section-title">Assegnati a me</div><div class="card">${mine.length ? `<ul class="list">${mine.map(row).join('')}</ul>` : '<div class="empty small">Nessun allarme assegnato a te</div>'}</div>
+      <div class="section-title">Altri allarmi attivi</div><div class="card">${altri.length ? `<ul class="list">${altri.map(row).join('')}</ul>` : '<div class="empty small">Nessuno</div>'}</div>`;
+  }
+
+  function viewTechNotifiche() {
+    const list = db.notifiche.filter((n) => n.tecnicoId === myId() || n.tecnicoId === 'all');
+    const icon = { allarme: '⚠️', intervento: '🛠️', avviso: '📣' };
+    const html = `${permissionBanner()}<div class="row" style="justify-content:space-between;margin:6px 0 16px"><h1>Notifiche</h1>
+      ${list.some((n) => !n.letta) ? '<button class="btn" data-action="read-all">Segna tutte come lette</button>' : ''}</div>
+      ${list.length ? list.map((n) => `<div class="notif ${n.letta ? '' : 'unread'}"><span class="ico">${icon[n.tipo] || '🔔'}</span><div><b>${esc(n.titolo)}</b><div class="small">${esc(n.testo)}</div><div class="small muted">${when(n.ora)}</div></div></div>`).join('') : '<div class="empty">Nessuna notifica</div>'}`;
+    return html;
+  }
+
+  function viewTechProfilo() {
+    const me = byId('tecnici', myId());
+    const perm = 'Notification' in window ? { granted: 'Attive ✅', denied: 'Bloccate', default: 'Non ancora attivate' }[Notification.permission] : 'Non supportate';
+    return `<h1 class="hello">Profilo</h1>
+      <div class="card"><div class="row"><div class="avatar" style="width:52px;height:52px;font-size:18px">${initials(me.nome)}</div><div><h2>${esc(me.nome)}</h2><div class="muted small">${esc(me.ruolo)} · zona ${esc(me.zona)}</div></div></div></div>
+      <div class="card"><div class="row" style="justify-content:space-between"><div><b>Notifiche</b><div class="small muted">${perm}</div></div>
+        <button class="btn" data-action="test-notif">Prova notifica</button></div></div>
+      <div class="card"><b>Installa l'app</b><p class="small muted" style="margin:6px 0 0">Android (Chrome): menu ⋮ → «Installa app».<br>iPhone (Safari): tasto Condividi → «Aggiungi alla schermata Home». Su iPhone le notifiche funzionano solo dopo questo passaggio.</p></div>
+      <a class="btn" style="margin-top:14px" href="#/admin">Prova ad aprire l'area amministrazione →</a>
+      <button class="btn block danger" style="margin-top:14px" data-action="logout">Esci</button>`;
+  }
+
+  // ---------- Modali ----------
+  let modalRoute = null;
+  function modal(html) {
+    closeModal();
+    const bg = document.createElement('div');
+    bg.className = 'modal-bg'; bg.id = 'modal';
+    bg.innerHTML = `<div class="modal" role="dialog">${html}</div>`;
+    bg.addEventListener('click', (e) => { if (e.target === bg) closeModal(); });
+    document.body.appendChild(bg);
+    modalRoute = location.hash;
+    const first = bg.querySelector('input, select, textarea'); if (first) first.focus();
+  }
+  function closeModal() { const m = document.getElementById('modal'); if (m) m.remove(); modalRoute = null; }
+  function closeModalIfStale() { if (modalRoute !== null && modalRoute !== location.hash) closeModal(); }
+  const techOptions = (sel) => db.tecnici.map((t) => `<option value="${t.id}" ${t.id === sel ? 'selected' : ''}>${esc(t.nome)} (zona ${esc(t.zona)})</option>`).join('');
+
+  function assignModal(alarmId) {
+    const a = byId('allarmi', alarmId); const imp = byId('impianti', a.impiantoId);
+    modal(`<h2>Assegna allarme</h2>
+      <p style="margin-top:-6px"><b>${esc(a.titolo)}</b><br><span class="muted small">${esc(imp.nome)} · ${esc(imp.comune)}</span></p>
+      <form data-form="assign" data-id="${a.id}">
+        <label class="field"><span>Tecnico</span><select name="tecnico">${techOptions()}</select></label>
+        <label class="field"><span>Quando</span><select name="quando"><option value="0">Oggi, il prima possibile</option><option value="1">Domani mattina</option></select></label>
+        <label class="field"><span>Note per il tecnico</span><textarea name="note" placeholder="Es. portare ricambi, contattare il cliente…"></textarea></label>
+        <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-action="close-modal">Annulla</button><button class="btn primary">Assegna e notifica</button></div>
+      </form>`);
+  }
+
+  function interventoModal(impiantoId) {
+    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+    const dateStr = tomorrow.toISOString().slice(0, 10);
+    modal(`<h2>Nuovo intervento</h2>
+      <form data-form="intervento">
+        <label class="field"><span>Impianto</span><select name="impianto">${db.impianti.map((i) => `<option value="${i.id}" ${i.id === impiantoId ? 'selected' : ''}>${esc(i.nome)} – ${esc(i.comune)}</option>`).join('')}</select></label>
+        <label class="field"><span>Tipo</span><select name="tipo"><option>Manutenzione ordinaria</option><option>Pulizia moduli</option><option>Verifica</option><option>Guasto</option></select></label>
+        <label class="field"><span>Titolo</span><input name="titolo" required value="Controllo periodico"></label>
+        <div class="row" style="flex-wrap:nowrap"><label class="field" style="flex:1"><span>Data</span><input type="date" name="data" value="${dateStr}" required></label>
+          <label class="field" style="flex:1"><span>Ora</span><input type="time" name="ora" value="09:00" required></label></div>
+        <label class="field"><span>Tecnico</span><select name="tecnico">${techOptions()}</select></label>
+        <label class="field"><span>Note</span><textarea name="note"></textarea></label>
+        <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-action="close-modal">Annulla</button><button class="btn primary">Pianifica e notifica</button></div>
+      </form>`);
+  }
+
+  function broadcastModal(tecnicoId) {
+    modal(`<h2>${tecnicoId ? 'Messaggio a ' + esc(byId('tecnici', tecnicoId).nome) : 'Avviso al team'}</h2>
+      <form data-form="broadcast">
+        <label class="field"><span>Destinatari</span><select name="to"><option value="all">Tutti i tecnici</option>${db.tecnici.map((t) => `<option value="${t.id}" ${t.id === tecnicoId ? 'selected' : ''}>${esc(t.nome)}</option>`).join('')}</select></label>
+        <label class="field"><span>Titolo</span><input name="titolo" required value="${tecnicoId ? 'Messaggio dall’ufficio' : 'Avviso dall’ufficio'}"></label>
+        <label class="field"><span>Messaggio</span><textarea name="testo" required placeholder="Es. domani cantiere a Cremona anticipato alle 7:30"></textarea></label>
+        <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-action="close-modal">Annulla</button><button class="btn primary">Invia notifica</button></div>
+      </form>`);
+  }
+
+  // ---------- Azioni ----------
+  const actions = {
+    'login-admin': () => { setSession({ role: 'admin' }); go('admin'); render(); },
+    'toggle-techs': () => document.getElementById('techPick').classList.toggle('open'),
+    'login-tech': (el) => { setSession({ role: 'tech', id: el.dataset.id }); go('tech'); render(); },
+    logout: () => { setSession(null); location.hash = ''; render(); },
+    reset: () => { { try { localStorage.removeItem(KEY); } catch (e) {} db = load(); seen = snapshotSeen(); if (channel) channel.postMessage('sync'); toast('Dati ripristinati'); render(); } },
+    'close-modal': closeModal,
+    'open-impianto': (el) => go('admin/impianto/' + el.dataset.id),
+    assign: (el) => assignModal(el.dataset.id),
+    'new-intervento': (el) => interventoModal(el.dataset.impianto),
+    broadcast: (el) => broadcastModal(el.dataset.id),
+    simulate: () => {
+      const pool = db.impianti.filter((i) => i.stato === 'ok');
+      if (!pool.length) return toast('Tutti gli impianti hanno già un problema', 'Ripristina i dati della demo dal login.');
+      const imp = pool[Math.floor(Math.random() * pool.length)];
+      const casi = [['Inverter in errore', 'L’inverter segnala un errore di rete (codice 2002) e si è fermato.', 'alta', 'fault', 0.35],
+        ['Produzione sotto l’atteso (-18%)', 'Calo di resa rispetto agli impianti vicini: possibile guasto su una stringa.', 'media', 'warning', 0.82]];
+      const c = casi[Math.floor(Math.random() * casi.length)];
+      imp.stato = c[3]; imp.prod = +(imp.atteso * c[4]).toFixed(1);
+      const a = { id: uid('a'), impiantoId: imp.id, titolo: c[0], dettaglio: c[1], gravita: c[2], ora: new Date().toISOString(), stato: 'aperto' };
+      db.allarmi.unshift(a);
+      logEvent(`Nuovo allarme su ${imp.nome}: ${c[0]}`);
+      save();
+      toast('⚠️ Nuovo allarme', `${imp.nome}: ${c[0]}`);
+      assignModal(a.id);
+    },
+    'open-task': (el) => go('tech/intervento/' + el.dataset.id),
+    'start-task': (el) => {
+      const n = byId('interventi', el.dataset.id); n.stato = 'in corso';
+      const me = byId('tecnici', myId());
+      logEvent(`${me.nome} ha iniziato «${n.titolo}» – ${byId('impianti', n.impiantoId).nome}`, true);
+      save();
+    },
+    check: (el) => { const n = byId('interventi', el.dataset.id); n.checklist[+el.dataset.i] = el.checked; save(); },
+    'close-task': (el) => {
+      const n = byId('interventi', el.dataset.id); const imp = byId('impianti', n.impiantoId); const me = byId('tecnici', myId());
+      n.stato = 'completato'; n.chiusoIl = new Date().toISOString();
+      db.allarmi.forEach((a) => { if (a.impiantoId === imp.id && a.stato !== 'risolto' && a.tecnicoId === me.id) a.stato = 'risolto'; });
+      if (!db.allarmi.some((a) => a.impiantoId === imp.id && a.stato !== 'risolto')) { imp.stato = 'ok'; imp.prod = +(imp.atteso * 0.97).toFixed(1); }
+      logEvent(`${me.nome} ha chiuso «${n.titolo}» – ${imp.nome}`, true);
+      save();
+      toast('Intervento chiuso', 'L’ufficio è stato avvisato.');
+    },
+    'read-all': () => { db.notifiche.forEach((n) => { if (n.tecnicoId === myId() || n.tecnicoId === 'all') n.letta = true; }); save(); },
+    'enable-notif': async () => {
+      try { const p = await Notification.requestPermission(); if (p === 'granted') { toast('Notifiche attivate'); systemNotify('SolarDesk', 'Le notifiche sono attive. Riceverai qui allarmi e interventi.', '#/tech'); } } catch (e) {}
+      render();
+    },
+    'test-notif': async () => {
+      if ('Notification' in window && Notification.permission === 'default') await Notification.requestPermission();
+      systemNotify('Notifica di prova', 'Così arriveranno allarmi e nuovi interventi.', '#/tech/notifiche');
+      toast('Notifica di prova', 'Così arriveranno allarmi e nuovi interventi.');
+      render();
+    }
+  };
+
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-action]');
+    if (!el || el.tagName === 'INPUT') return;
+    const fn = actions[el.dataset.action];
+    if (fn) { e.preventDefault(); fn(el); }
+  });
+  document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.dataset.action === 'check') actions.check(el);
+    if (el.dataset.photo && el.files && el.files[0]) {
+      const r = new FileReader();
+      r.onload = () => { photoPreview[el.dataset.photo] = r.result; render(); };
+      r.readAsDataURL(el.files[0]);
+    }
+  });
+
+  document.addEventListener('submit', (e) => {
+    const f = e.target; const type = f.dataset.form; if (!type) return;
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f).entries());
+    if (type === 'assign') {
+      const a = byId('allarmi', f.dataset.id); const imp = byId('impianti', a.impiantoId); const t = byId('tecnici', v.tecnico);
+      const data = new Date(); if (v.quando === '1') { data.setDate(data.getDate() + 1); data.setHours(8, 30, 0, 0); } else data.setMinutes(data.getMinutes() + 60, 0, 0);
+      a.stato = 'assegnato'; a.tecnicoId = t.id;
+      db.interventi.push({ id: uid('n'), impiantoId: imp.id, tecnicoId: t.id, tipo: 'Guasto', titolo: a.titolo, data: data.toISOString(), stato: 'da fare', note: v.note, checklist: [] });
+      notifyTech(t.id, `⚠️ Allarme: ${imp.nome}`, `${a.titolo}. Intervento assegnato a te per ${day(data.toISOString()).toLowerCase()}.`, 'allarme');
+      logEvent(`Allarme su ${imp.nome} assegnato a ${t.nome}`);
+      closeModal(); save(); toast('Notifica inviata', `${t.nome} riceverà l'allarme sul telefono.`);
+    }
+    if (type === 'intervento') {
+      const imp = byId('impianti', v.impianto); const t = byId('tecnici', v.tecnico);
+      const data = new Date(`${v.data}T${v.ora}`).toISOString();
+      db.interventi.push({ id: uid('n'), impiantoId: imp.id, tecnicoId: t.id, tipo: v.tipo, titolo: v.titolo, data, stato: 'da fare', note: v.note, checklist: [] });
+      notifyTech(t.id, '🛠️ Nuovo intervento', `${v.titolo} – ${imp.nome}, ${when(data).toLowerCase()}`, 'intervento');
+      logEvent(`Pianificato «${v.titolo}» su ${imp.nome} per ${t.nome}`);
+      closeModal(); save(); toast('Intervento pianificato', `${t.nome} è stato avvisato.`);
+    }
+    if (type === 'broadcast') {
+      notifyTech(v.to, v.titolo, v.testo, 'avviso');
+      logEvent(`Avviso inviato a ${v.to === 'all' ? 'tutti i tecnici' : byId('tecnici', v.to).nome}: «${v.titolo}»`);
+      closeModal(); save(); toast('Avviso inviato');
+    }
+  });
+
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  // Apertura di una notifica: il service worker ci passa la pagina da mostrare
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.url) location.hash = e.data.url; });
+  }
+
+  // segna come lette le notifiche quando il tecnico apre la pagina notifiche
+  window.addEventListener('hashchange', () => {
+    const s = session(); const [area, page] = route();
+    if (s && s.role === 'tech' && area === 'tech' && page === 'notifiche') {
+      setTimeout(() => { let ch = false; db.notifiche.forEach((n) => { if ((n.tecnicoId === s.id || n.tecnicoId === 'all') && !n.letta) { n.letta = true; ch = true; } }); if (ch) save(); }, 2500);
+    }
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>

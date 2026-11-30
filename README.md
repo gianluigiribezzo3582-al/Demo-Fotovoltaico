@@ -9,7 +9,9 @@ Il documento di progetto, con il confronto web app / app nativa, la stima dei co
 
 ## Avviarla
 
-Non serve installare niente: sono file statici.
+**Il modo più semplice:** apri `dist/solardesk-demo.html` con un doppio clic. È tutta la demo in un unico file, funziona anche senza internet. Per rigenerarlo dopo una modifica: `python3 tools/build-single.py`.
+
+Versione completa, con installazione sul telefono e notifiche di sistema (servono file statici serviti in HTTP/HTTPS):
 
 ```bash
 cd app

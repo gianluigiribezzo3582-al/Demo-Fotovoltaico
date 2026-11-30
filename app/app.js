@@ -479,7 +479,7 @@
     'toggle-techs': () => document.getElementById('techPick').classList.toggle('open'),
     'login-tech': (el) => { setSession({ role: 'tech', id: el.dataset.id }); go('tech'); render(); },
     logout: () => { setSession(null); location.hash = ''; render(); },
-    reset: () => { if (confirm('Ripristinare i dati iniziali della demo?')) { try { localStorage.removeItem(KEY); } catch (e) {} db = load(); seen = snapshotSeen(); if (channel) channel.postMessage('sync'); toast('Dati ripristinati'); render(); } },
+    reset: () => { { try { localStorage.removeItem(KEY); } catch (e) {} db = load(); seen = snapshotSeen(); if (channel) channel.postMessage('sync'); toast('Dati ripristinati'); render(); } },
     'close-modal': closeModal,
     'open-impianto': (el) => go('admin/impianto/' + el.dataset.id),
     assign: (el) => assignModal(el.dataset.id),
